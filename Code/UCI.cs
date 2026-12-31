@@ -249,35 +249,6 @@ public static unsafe class UCI
         Console.WriteLine($"info string debug mode {(Options.DebugModeEnabled ? "enabled" : "disabled")}");
     }
 
-    public static void WarmUpEngine()
-    {
-        const int searchDepth = 10;
-        const int numIterations = 3;
-
-        // Redirect data stream so nothing prints
-        TextWriter originConsole = Console.Out;
-        Console.SetOut(TextWriter.Null);
-
-        SetOptionDefault();
-        UciNewGame();
-
-        Search.DepthLimit = searchDepth;
-        Search.NodeLimit = long.MaxValue;
-
-        Search.SoftTimeLimit = int.MaxValue;
-        Search.HardTimeLimit = int.MaxValue;
-
-        for (int i = 0; i < numIterations; i++) {
-            StartSearch(false, true);
-                
-            SetOptionDefault();
-            UciNewGame();
-        }
-
-        // Reset data stream
-        Console.SetOut(originConsole);
-    }
-
     #endregion
 
     #region Game Commands
