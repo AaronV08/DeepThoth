@@ -64,12 +64,12 @@ git clone https://github.com/AaronV08/DeepThoth.git
 cd DeepThoth
 
 # Modern CPUs (AVX2 / BMI2)
-dotnet publish DeepThoth.csproj -c Release -r win-x64 -p:PublishAot=true -p:IlcOptimizationPreference=Speed -p:IlcInstructionSet=x86-64-v3
+dotnet publish DeepThoth\DeepThoth.csproj -c Release -r win-x64 -p:PublishAot=true -p:IlcOptimizationPreference=Speed -p:IlcInstructionSet=x86-64-v3
 
 # Older CPUs (POPCNT compatibility)
-dotnet publish DeepThoth.csproj -c Release -r win-x64 -p:PublishAot=true -p:IlcOptimizationPreference=Speed -p:IlcInstructionSet=x86-64-v2
+dotnet publish DeepThoth\DeepThoth.csproj -c Release -r win-x64 -p:PublishAot=true -p:IlcOptimizationPreference=Speed -p:IlcInstructionSet=x86-64-v2
 ```
-The compiled executable will be output to `bin\Release\net10.0\win-x64\publish\DeepThoth.exe`.
+The compiled executable will be output to `DeepThoth\bin\Release\net10.0\win-x64\publish\DeepThoth.exe`.
 
 ## Credits & Acknowledgements
 * Written from scratch in C# by A. Verhoeve, with help from AI.
