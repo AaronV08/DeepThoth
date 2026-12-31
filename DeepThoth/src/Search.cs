@@ -55,6 +55,15 @@ public static  unsafe class Search
     public static int QSearchSeeMargin = 38;
     public static int HistoryLmrDivisor = 3623;
 
+    public static int InstableDepth = 5;
+    public static int InstableScoreMargin = 30;
+    public static int StableDepth = 6;
+    public static int StabilityCountThreshold = 4;
+    public static int StableScoreMargin = 15;
+    public static int InstableMultiplier = 140;
+    public static int StableResultMultiplier = 70;
+    public static int StableScoreMultiplier = 50;
+
     #endregion
 
     #region Data
@@ -511,16 +520,16 @@ public static  unsafe class Search
 
                 if (bestMove == prevBestMove) stabilityCount++;
                 else stabilityCount = 0;
-                    
-                int adjustedSoftLimit = SoftTimeLimit;
-                if (searchDepth >= 5 && Math.Abs(primaryScore - prevScore) > 30) { // think more if result instable
-                    adjustedSoftLimit = Math.Min(HardTimeLimit, (int) (adjustedSoftLimit * 1.4));
-                }
-                else if (searchDepth >= 6 && stabilityCount >= 4) { // think less if result stable
-                    adjustedSoftLimit = (int) (adjustedSoftLimit * 0.7);
 
-                    if (Math.Abs(primaryScore - prevScore) < 15) { // think even less if score is also stable
-                        adjustedSoftLimit = (int) (adjustedSoftLimit * 0.5);
+                int adjustedSoftLimit = SoftTimeLimit;
+                if (searchDepth >= InstableDepth && Math.Abs(primaryScore - prevScore) > InstableScoreMargin) { // think more if result instable
+                    adjustedSoftLimit = Math.Min(HardTimeLimit, (int) (adjustedSoftLimit * (InstableMultiplier / 100.0)));
+                }
+                else if (searchDepth >= StableDepth && stabilityCount >= StabilityCountThreshold) { // think less if result stable
+                    adjustedSoftLimit = (int) (adjustedSoftLimit * (StableResultMultiplier / 100.0));
+
+                    if (Math.Abs(primaryScore - prevScore) < StableScoreMargin) { // think even less if score is also stable
+                        adjustedSoftLimit = (int) (adjustedSoftLimit * (StableScoreMultiplier / 100f));
                     }
                 }
 
