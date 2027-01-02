@@ -3,7 +3,7 @@
 **Author:** A. Verhoeve (Netherlands)  
 **Language:** C# (.NET 10 Native AOT)  
 **Protocol:** UCI  
-**Estimated Strength:** ~2800–3000+ Elo  
+**CCRL Rating:** 2943 Elo (±20)
 
 ## Overview
 DeepThoth is an original UCI-compliant chess engine written from scratch in C#. It is compiled as a standalone native binary and does not require any external neural network weights, opening books, or tablebase files to run.
